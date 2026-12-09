@@ -167,117 +167,248 @@
 #region question 4
 //Create Three Shipment Types StandardShipment ExpressShipment InternationalShipment 
 
-using System;
+//using System;
 
-struct DeliveryAddress
-{
-    public string City;
-}
+//struct DeliveryAddress
+//{
+//    public string City;
+//}
+
+//class Shipment
+//{
+//    public string TrackingCode;
+//    public string Description;
+//    public decimal Weight;
+//    public decimal DeliveryFee;
+//    public DeliveryAddress Destination;
+
+//    public Shipment(string code, string desc, decimal weight,
+//                    decimal fee, DeliveryAddress address)
+//    {
+//        TrackingCode = code;
+//        Description = desc;
+//        Weight = weight;
+//        DeliveryFee = fee;
+//        Destination = address;
+//    }
+
+//    public virtual decimal EstimatedCost
+//    {
+//        get { return DeliveryFee + (Weight * 5); }
+//    }
+//}
+
+//class StandardShipment : Shipment
+//{
+//    public StandardShipment(string code, string desc,
+//        decimal weight, decimal fee, DeliveryAddress address)
+//        : base(code, desc, weight, fee, address)
+//    {
+//    }
+//}
+
+//class ExpressShipment : Shipment
+//{
+//    private decimal extraFee;
+
+//    public decimal ExtraFee
+//    {
+//        get { return extraFee; }
+//        set
+//        {
+//            if (value >= 0)
+//                extraFee = value;
+//        }
+//    }
+
+//    public ExpressShipment(string code, string desc,
+//        decimal weight, decimal fee, DeliveryAddress address,
+//        decimal extraFee)
+//        : base(code, desc, weight, fee, address)
+//    {
+//        if (extraFee < 0)
+//            throw new ArgumentException("Invalid extra fee");
+
+//        ExtraFee = extraFee;
+//    }
+
+//    public override decimal EstimatedCost
+//    {
+//        get { return base.EstimatedCost + ExtraFee; }
+//    }
+//}
+
+//class InternationalShipment : Shipment
+//{
+//    private string destinationCountry = "";
+//    private decimal customsFee;
+
+//    public string DestinationCountry
+//    {
+//        get { return destinationCountry; }
+//        set
+//        {
+//            if (!string.IsNullOrWhiteSpace(value))
+//                destinationCountry = value;
+//        }
+//    }
+
+//    public decimal CustomsFee
+//    {
+//        get { return customsFee; }
+//        set
+//        {
+//            if (value >= 0)
+//                customsFee = value;
+//        }
+//    }
+
+//    public InternationalShipment(string code, string desc,
+//        decimal weight, decimal fee, DeliveryAddress address,
+//        string country, decimal customsFee)
+//        : base(code, desc, weight, fee, address)
+//    {
+//        if (string.IsNullOrWhiteSpace(country) || customsFee < 0)
+//            throw new ArgumentException("Invalid data");
+
+//        DestinationCountry = country;
+//        CustomsFee = customsFee;
+//    }
+
+//    public override decimal EstimatedCost
+//    {
+//        get { return base.EstimatedCost + CustomsFee; }
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        DeliveryAddress address = new DeliveryAddress();
+//        address.City = "Cairo";
+
+//        StandardShipment s1 =
+//            new StandardShipment("S1", "Books", 3, 100, address);
+
+//        ExpressShipment s2 =
+//            new ExpressShipment("S2", "Laptop", 3, 100, address, 20);
+
+//        InternationalShipment s3 =
+//            new InternationalShipment("S3", "Phone", 3, 100,
+//                                      address, "USA", 40);
+
+//        Console.WriteLine(s1.EstimatedCost);
+//        Console.WriteLine(s2.EstimatedCost);
+//        Console.WriteLine(s3.EstimatedCost);
+//    }
+//}
+
+
+
+
+
+
+#endregion
+#region question 5
+//Extend your DeliveryCenter class The class should contain Member CenterName Type string Shipments
+
+using System;
 
 class Shipment
 {
     public string TrackingCode;
     public string Description;
-    public decimal Weight;
-    public decimal DeliveryFee;
-    public DeliveryAddress Destination;
 
-    public Shipment(string code, string desc, decimal weight,
-                    decimal fee, DeliveryAddress address)
+    public Shipment(string code, string description)
     {
         TrackingCode = code;
-        Description = desc;
-        Weight = weight;
-        DeliveryFee = fee;
-        Destination = address;
+        Description = description;
     }
 
-    public virtual decimal EstimatedCost
+    public void PrintShipment()
     {
-        get { return DeliveryFee + (Weight * 5); }
+        Console.WriteLine("Tracking Code: " + TrackingCode);
+        Console.WriteLine("Description: " + Description);
     }
 }
 
-class StandardShipment : Shipment
+class DeliveryCenter
 {
-    public StandardShipment(string code, string desc,
-        decimal weight, decimal fee, DeliveryAddress address)
-        : base(code, desc, weight, fee, address)
-    {
-    }
-}
+    public string CenterName;
 
-class ExpressShipment : Shipment
-{
-    private decimal extraFee;
+    private Shipment[] shipments = new Shipment[20];
 
-    public decimal ExtraFee
+    private int count = 0;
+
+    // Indexer by number
+    public Shipment this[int index]
     {
-        get { return extraFee; }
-        set
+        get
         {
-            if (value >= 0)
-                extraFee = value;
+            return shipments[index];
         }
     }
 
-    public ExpressShipment(string code, string desc,
-        decimal weight, decimal fee, DeliveryAddress address,
-        decimal extraFee)
-        : base(code, desc, weight, fee, address)
+    // Indexer by tracking code
+    public Shipment this[string code]
     {
-        if (extraFee < 0)
-            throw new ArgumentException("Invalid extra fee");
-
-        ExtraFee = extraFee;
-    }
-
-    public override decimal EstimatedCost
-    {
-        get { return base.EstimatedCost + ExtraFee; }
-    }
-}
-
-class InternationalShipment : Shipment
-{
-    private string destinationCountry = "";
-    private decimal customsFee;
-
-    public string DestinationCountry
-    {
-        get { return destinationCountry; }
-        set
+        get
         {
-            if (!string.IsNullOrWhiteSpace(value))
-                destinationCountry = value;
+            for (int i = 0; i < count; i++)
+            {
+                if (shipments[i].TrackingCode == code)
+                {
+                    return shipments[i];
+                }
+            }
+
+            return null;
         }
     }
 
-    public decimal CustomsFee
+    // Add Shipment
+    public bool AddShipment(Shipment shipment)
     {
-        get { return customsFee; }
-        set
+        if (count < 20)
         {
-            if (value >= 0)
-                customsFee = value;
+            shipments[count] = shipment;
+            count++;
+            return true;
         }
+
+        return false;
     }
 
-    public InternationalShipment(string code, string desc,
-        decimal weight, decimal fee, DeliveryAddress address,
-        string country, decimal customsFee)
-        : base(code, desc, weight, fee, address)
+    // Remove Shipment
+    public bool RemoveShipment(string code)
     {
-        if (string.IsNullOrWhiteSpace(country) || customsFee < 0)
-            throw new ArgumentException("Invalid data");
+        for (int i = 0; i < count; i++)
+        {
+            if (shipments[i].TrackingCode == code)
+            {
+                for (int j = i; j < count - 1; j++)
+                {
+                    shipments[j] = shipments[j + 1];
+                }
 
-        DestinationCountry = country;
-        CustomsFee = customsFee;
+                shipments[count - 1] = null;
+                count--;
+
+                return true;
+            }
+        }
+
+        return false;
     }
 
-    public override decimal EstimatedCost
+    // Print All Shipments
+    public void PrintAllShipments()
     {
-        get { return base.EstimatedCost + CustomsFee; }
+        for (int i = 0; i < count; i++)
+        {
+            shipments[i].PrintShipment();
+        }
     }
 }
 
@@ -285,28 +416,25 @@ class Program
 {
     static void Main()
     {
-        DeliveryAddress address = new DeliveryAddress();
-        address.City = "Cairo";
+        DeliveryCenter center = new DeliveryCenter();
 
-        StandardShipment s1 =
-            new StandardShipment("S1", "Books", 3, 100, address);
+        center.CenterName = "Cairo Center";
 
-        ExpressShipment s2 =
-            new ExpressShipment("S2", "Laptop", 3, 100, address, 20);
+        Shipment s1 = new Shipment("SH101", "Laptop");
+        Shipment s2 = new Shipment("SH102", "Books");
 
-        InternationalShipment s3 =
-            new InternationalShipment("S3", "Phone", 3, 100,
-                                      address, "USA", 40);
+        center.AddShipment(s1);
+        center.AddShipment(s2);
 
-        Console.WriteLine(s1.EstimatedCost);
-        Console.WriteLine(s2.EstimatedCost);
-        Console.WriteLine(s3.EstimatedCost);
+        Console.WriteLine("All Shipments:");
+        center.PrintAllShipments();
+
+        Console.WriteLine("Remove Shipment:");
+        Console.WriteLine(center.RemoveShipment("SH101"));
+
+        Console.WriteLine("After Removing:");
+        center.PrintAllShipments();
     }
 }
-
-
-
-
-
 
 #endregion
